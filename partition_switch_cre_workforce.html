@@ -1,0 +1,224 @@
+
+<style>
+@keyframes pulse-bg{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes arr-slide{0%,100%{transform:translateX(0)}55%{transform:translateX(6px)}}
+.prow{height:46px;box-sizing:border-box;padding:7px 10px;border-bottom:.5px solid var(--color-border-tertiary);transition:background .38s ease}
+.prow:last-child{border-bottom:none}
+.prow .lbl{font-family:var(--font-mono);font-size:11px;font-weight:500;display:flex;justify-content:space-between;transition:color .3s}
+.prow .sub{font-size:10px;margin-top:2px;transition:color .3s}
+.cell-sp{height:46px;box-sizing:border-box;border-bottom:.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;opacity:.3}
+.cell-sp:last-child{border-bottom:none}
+.arr-cell{height:46px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--color-border-secondary);transition:color .3s,opacity .3s}
+.arr-cell.active{color:var(--color-text-info);animation:arr-slide .7s ease-in-out infinite}
+.s-old{background:var(--color-background-secondary)}
+.s-old .lbl{color:var(--color-text-secondary)}
+.s-old .sub{color:var(--color-text-tertiary)}
+.s-stable{background:var(--color-background-secondary)}
+.s-stable .lbl{color:var(--color-text-secondary)}
+.s-stable .sub{color:var(--color-text-tertiary)}
+.s-ready{background:var(--color-background-warning)}
+.s-ready .lbl{color:var(--color-text-warning)}
+.s-ready .sub{color:var(--color-text-warning);opacity:.75}
+.s-switching{background:var(--color-background-info);animation:pulse-bg .88s ease-in-out infinite}
+.s-switching .lbl{color:var(--color-text-info)}
+.s-switching .sub{color:var(--color-text-info);opacity:.82}
+.s-fresh{background:var(--color-background-success)}
+.s-fresh .lbl{color:var(--color-text-success)}
+.s-fresh .sub{color:var(--color-text-success);opacity:.82}
+.s-empty{background:transparent;opacity:.42}
+.s-empty .lbl,.s-empty .sub{color:var(--color-text-tertiary)}
+</style>
+
+<div style="padding:1rem 0">
+
+  <div id="dots" style="display:flex;justify-content:center;gap:5px;margin-bottom:1rem"></div>
+
+  <div id="step-title" style="text-align:center;font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px"></div>
+  <div id="step-sub" style="text-align:center;font-size:11px;color:var(--color-text-secondary);margin-bottom:1.25rem"></div>
+
+  <div style="display:grid;grid-template-columns:1fr 44px 1fr">
+
+    <div style="border-radius:8px 8px 0 0;padding:8px 10px;background:var(--color-background-warning);border:.5px solid var(--color-border-warning);border-bottom:none">
+      <div style="font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--color-text-warning)">dw_cre_workforce_staging</div>
+      <div style="font-size:10px;color:var(--color-text-secondary);margin-top:2px">staging · recalculated</div>
+    </div>
+    <div style="display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px">
+      <span style="font-size:14px;color:var(--color-text-tertiary)">→</span>
+    </div>
+    <div style="border-radius:8px 8px 0 0;padding:8px 10px;background:var(--color-background-info);border:.5px solid var(--color-border-info);border-bottom:none">
+      <div style="font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--color-text-info)">dw_cre_workforce</div>
+      <div style="font-size:10px;color:var(--color-text-secondary);margin-top:2px">production · current</div>
+    </div>
+
+    <div style="border:.5px solid var(--color-border-tertiary);border-top:none;border-radius:0 0 8px 8px;overflow:hidden">
+      <div class="cell-sp"><span style="font-size:10px;color:var(--color-text-tertiary);font-style:italic">no staging</span></div>
+      <div id="stg-p10" class="prow s-ready">
+        <div class="lbl"><span>P010</span><span style="opacity:.7">3,895 rows</span></div>
+        <div class="sub">2024-03-10 · recalculated</div>
+      </div>
+      <div id="stg-p11" class="prow s-ready">
+        <div class="lbl"><span>P011</span><span style="opacity:.7">4,130 rows</span></div>
+        <div class="sub">2024-03-11 · recalculated</div>
+      </div>
+      <div id="stg-p12" class="prow s-ready">
+        <div class="lbl"><span>P012</span><span style="opacity:.7">3,791 rows</span></div>
+        <div class="sub">2024-03-12 · recalculated</div>
+      </div>
+      <div id="stg-p13" class="prow s-ready">
+        <div class="lbl"><span>P013</span><span style="opacity:.7">4,062 rows</span></div>
+        <div class="sub">2024-03-13 · recalculated</div>
+      </div>
+      <div class="cell-sp"><span style="font-size:10px;color:var(--color-text-tertiary);font-style:italic">no staging</span></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column">
+      <div class="arr-cell" style="opacity:0">→</div>
+      <div id="arr-p10" class="arr-cell">→</div>
+      <div id="arr-p11" class="arr-cell">→</div>
+      <div id="arr-p12" class="arr-cell">→</div>
+      <div id="arr-p13" class="arr-cell">→</div>
+      <div class="arr-cell" style="opacity:0">→</div>
+    </div>
+
+    <div style="border:.5px solid var(--color-border-tertiary);border-top:none;border-radius:0 0 8px 8px;overflow:hidden">
+      <div class="prow s-stable">
+        <div class="lbl"><span>P001–P009</span><span style="opacity:.6">125,430</span></div>
+        <div class="sub">before 2024-03-10 · historical</div>
+      </div>
+      <div id="main-p10" class="prow s-old">
+        <div class="lbl"><span>P010</span><span style="opacity:.7">3,890 rows</span></div>
+        <div class="sub">2024-03-10</div>
+      </div>
+      <div id="main-p11" class="prow s-old">
+        <div class="lbl"><span>P011</span><span style="opacity:.7">4,120 rows</span></div>
+        <div class="sub">2024-03-11</div>
+      </div>
+      <div id="main-p12" class="prow s-old">
+        <div class="lbl"><span>P012</span><span style="opacity:.7">3,780 rows</span></div>
+        <div class="sub">2024-03-12</div>
+      </div>
+      <div id="main-p13" class="prow s-old">
+        <div class="lbl"><span>P013</span><span style="opacity:.7">4,050 rows</span></div>
+        <div class="sub">2024-03-13</div>
+      </div>
+      <div class="prow s-stable" style="border-bottom:none">
+        <div class="lbl"><span>P014+</span><span style="opacity:.6">890</span></div>
+        <div class="sub">after 2024-03-13 · future</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;justify-content:center">
+    <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--color-text-secondary)"><div style="width:10px;height:10px;border-radius:2px;background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary)"></div>existing</div>
+    <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--color-text-secondary)"><div style="width:10px;height:10px;border-radius:2px;background:var(--color-background-warning);border:.5px solid var(--color-border-warning)"></div>ready in staging</div>
+    <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--color-text-secondary)"><div style="width:10px;height:10px;border-radius:2px;background:var(--color-background-info);border:.5px solid var(--color-border-info)"></div>switching</div>
+    <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--color-text-secondary)"><div style="width:10px;height:10px;border-radius:2px;background:var(--color-background-success);border:.5px solid var(--color-border-success)"></div>fresh (switched)</div>
+    <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--color-text-secondary)"><div style="width:10px;height:10px;border-radius:2px;border:.5px dashed var(--color-border-secondary);opacity:.6"></div>empty</div>
+  </div>
+
+  <div id="sql-block" style="margin-top:12px;background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);border-radius:8px;padding:10px 12px;font-family:var(--font-mono);font-size:11px;white-space:pre;line-height:1.7;color:var(--color-text-secondary);overflow-x:auto"></div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+    <button id="btn-prev" onclick="goStep(-1)">← Back</button>
+    <span id="badge" style="font-size:11px;color:var(--color-text-tertiary)"></span>
+    <button id="btn-next" onclick="goStep(1)">Next →</button>
+  </div>
+
+</div>
+
+<script>
+let step = 0;
+const N = 5;
+const pids = ['p10','p11','p12','p13'];
+const SC = ['s-old','s-ready','s-switching','s-fresh','s-empty','s-stable'];
+
+const cfg = [
+  {
+    title: 'Initial state',
+    sub: 'Staging loaded with recalculated data — ready to partition switch',
+    badge: 'step 1 of 5',
+    stg:  {p10:'ready',   p11:'ready',   p12:'ready',   p13:'ready'},
+    main: {p10:'old',     p11:'old',     p12:'old',     p13:'old'},
+    arrows: [],
+    sql: '-- Both tables share the same partition function (PF_WorkforceByDate)\n-- and partition scheme (PS_WorkforceByDate).\n\n-- Staging pre-populated with fresh recalculated data.\n-- Production partitions still hold stale (existing) data.\n\n-- Staging row counts:\n--   P010: 3,895   P011: 4,130   P012: 3,791   P013: 4,062'
+  },
+  {
+    title: 'Round 1 — switching (1 day)',
+    sub: 'Atomically replacing partition P010 — date: 2024-03-10',
+    badge: 'round 1 · in progress',
+    stg:  {p10:'switching', p11:'ready',   p12:'ready',   p13:'ready'},
+    main: {p10:'switching', p11:'old',     p12:'old',     p13:'old'},
+    arrows: ['p10'],
+    sql: '-- Round 1: switch single-day partition (2024-03-10)\nALTER TABLE [dbo].[dw_cre_workforce_staging]\n    SWITCH PARTITION 10\n    TO   [dbo].[dw_cre_workforce] PARTITION 10;\n\n-- Metadata-only swap — zero data movement\n-- Atomic: readers see old OR new, never a partial state\n-- Completes in milliseconds regardless of row count'
+  },
+  {
+    title: 'Round 1 — complete',
+    sub: 'P010 live in production · staging P010 cleared',
+    badge: 'round 1 ✓',
+    stg:  {p10:'empty',    p11:'ready',   p12:'ready',   p13:'ready'},
+    main: {p10:'fresh',    p11:'old',     p12:'old',     p13:'old'},
+    arrows: [],
+    sql: '-- Round 1 complete.\n\n-- Production P010 : 3,895 rows  (fresh 2024-03-10 data)\n-- Staging  P010 : 0 rows       (empty — ready for next ETL)\n\n-- Production is fully queryable between rounds.\n-- Pending: P011, P012, P013  (Round 2)'
+  },
+  {
+    title: 'Round 2 — switching (3 days)',
+    sub: 'Replacing partitions P011–P013 — dates: 2024-03-11 through 2024-03-13',
+    badge: 'round 2 · in progress',
+    stg:  {p10:'empty',    p11:'switching', p12:'switching', p13:'switching'},
+    main: {p10:'fresh',    p11:'switching', p12:'switching', p13:'switching'},
+    arrows: ['p11','p12','p13'],
+    sql: '-- Round 2: switch three consecutive day partitions\nALTER TABLE [dbo].[dw_cre_workforce_staging]\n    SWITCH PARTITION 11\n    TO   [dbo].[dw_cre_workforce] PARTITION 11;\n\nALTER TABLE [dbo].[dw_cre_workforce_staging]\n    SWITCH PARTITION 12\n    TO   [dbo].[dw_cre_workforce] PARTITION 12;\n\nALTER TABLE [dbo].[dw_cre_workforce_staging]\n    SWITCH PARTITION 13\n    TO   [dbo].[dw_cre_workforce] PARTITION 13;'
+  },
+  {
+    title: 'Round 2 — complete',
+    sub: 'All 4 partitions refreshed · staging cleared · zero downtime',
+    badge: 'round 2 ✓ · all done',
+    stg:  {p10:'empty', p11:'empty', p12:'empty', p13:'empty'},
+    main: {p10:'fresh', p11:'fresh', p12:'fresh', p13:'fresh'},
+    arrows: [],
+    sql: '-- All partitions switched successfully.\n\n-- Production now serves fresh data:\n--   P010: 3,895 rows  (2024-03-10)\n--   P011: 4,130 rows  (2024-03-11)\n--   P012: 3,791 rows  (2024-03-12)\n--   P013: 4,062 rows  (2024-03-13)\n\n-- Staging fully empty.\n-- Total data movement across both rounds: 0 bytes'
+  }
+];
+
+function setState(el, s) {
+  el.classList.remove(...SC);
+  el.classList.add('s-' + s);
+}
+
+function render() {
+  const c = cfg[step];
+  document.getElementById('step-title').textContent = c.title;
+  document.getElementById('step-sub').textContent = c.sub;
+  document.getElementById('badge').textContent = c.badge;
+  document.getElementById('sql-block').textContent = c.sql;
+
+  const dotsEl = document.getElementById('dots');
+  dotsEl.innerHTML = '';
+  for (let i = 0; i < N; i++) {
+    const d = document.createElement('div');
+    const a = i === step;
+    d.style.cssText = 'width:' + (a ? 22 : 7) + 'px;height:7px;border-radius:3.5px;transition:all .3s ease;background:' + (a ? 'var(--color-text-primary)' : 'var(--color-border-secondary)');
+    dotsEl.appendChild(d);
+  }
+
+  pids.forEach(k => {
+    const sEl = document.getElementById('stg-' + k);
+    const mEl = document.getElementById('main-' + k);
+    const aEl = document.getElementById('arr-' + k);
+    if (sEl) setState(sEl, c.stg[k]);
+    if (mEl) setState(mEl, c.main[k]);
+    if (aEl) aEl.classList.toggle('active', c.arrows.includes(k));
+  });
+
+  document.getElementById('btn-prev').disabled = step === 0;
+  document.getElementById('btn-next').disabled = step === N - 1;
+}
+
+function goStep(d) {
+  step = Math.max(0, Math.min(N - 1, step + d));
+  render();
+}
+
+render();
+</script>
